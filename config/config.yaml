@@ -1,0 +1,64 @@
+# Candidate Ranking Pipeline Configuration
+
+api:
+  base_url: "http://api-smooth.rmt-labs.local"
+  vespa_url: "http://ai-smooth.rmt-labs.local"
+  token_url: "https://iam-smooth.rmt-labs.dev/realms/dev/protocol/openid-connect/token"
+  timeout: 120
+
+paths:
+  # Raw data (immutable)
+  raw_dir: "data/raw"
+  raw_candidates: "data/raw/candidates.json"
+  raw_jobs: "data/raw/jobs.json"
+  raw_curriculums: "data/raw/curriculums.csv"
+  raw_cv_json: "data/raw/cv_json"
+  raw_ranking: "data/raw/ranking"
+  raw_qids: "data/raw/qids"
+  
+  # Processed data
+  processed_dir: "data/processed"
+  processed_cv_vespa: "data/processed/cv_vespa"
+  processed_ranking: "data/processed/ranking"
+  
+  # Features (ML-ready)
+  features_dir: "data/features"
+  features_train: "data/features/train.csv"
+  features_test: "data/features/test.csv"
+  
+  # Models
+  models_dir: "models"
+
+training:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+
+model:
+  objective: "rank:ndcg"
+  eval_metric: "ndcg@10"
+  learning_rate: 0.1
+  max_depth: 6
+  n_estimators: 100
+  subsample: 0.8
+  colsample_bytree: 0.8
+
+features:
+  # Features to drop (garbage values from Vespa)
+  drop_columns:
+    - "attribute_continent"
+    - "attribute_currentCompany"
+    - "attribute_experienceLevel"
+    - "attribute_highestEducationLevel"
+    - "attribute_residenceCountryCode"
+    - "query_job_continent"
+    - "query_job_contract_type"
+    - "query_job_country_code"
+    - "query_job_domain_tags_count"
+    - "query_job_education_level"
+    - "query_job_experience_level"
+    - "query_job_remote_policy"
+    - "vespa.summaryFeatures.cached"
+  
+  extreme_threshold: 1.0e+10
+  drop_zero_variance: true

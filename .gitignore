@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+data/
+notebooks/
+models/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Credentials - NEVER COMMIT
+.env
+config/credentials.env
+*.env
+!*.env.example
+!config/*.env.example
+*.json
+
+# Logs
+logs/*.log
+logs/
+
+# Models (large files - use DVC or Git LFS)
+# models/*.json
+# models/*.pkl
+
+# Data (large files - use DVC or Git LFS)
+# data/raw/ranking/*.json
+# data/processed/cv_vespa/*.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
