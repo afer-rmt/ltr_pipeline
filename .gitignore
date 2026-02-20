@@ -8,8 +8,8 @@ build/
 develop-eggs/
 dist/
 downloads/
-data/
-notebooks/
+# data/
+# notebooks/
 models/
 eggs/
 .eggs/
